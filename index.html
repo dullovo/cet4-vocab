@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>CET-4 单词突击</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 闪卡刷词 -->
+<section id="tab-flashcard" class="tab-page active">
+  <div class="flashcard-container">
+    <div class="flashcard-progress">
+      <span id="fc-progress-text">0/357</span>
+      <span id="fc-pool-badge">新词</span>
+    </div>
+    <div class="flashcard" id="flashcard">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span id="fc-word">loading...</span>
+          <span class="fc-tap-hint">点击翻转</span>
+        </div>
+        <div class="flashcard-back">
+          <span id="fc-definition"></span>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-buttons">
+      <button class="fc-btn fc-btn-forgot" onclick="markWord('weak')">不认识</button>
+      <button class="fc-btn fc-btn-fuzzy" onclick="markWord('fuzzy')">模糊</button>
+      <button class="fc-btn fc-btn-know" onclick="markWord('learned')">认识</button>
+    </div>
+    <div class="fc-keyboard-hint">键盘 ← 不认识 | ↓ 模糊 | → 认识</div>
+  </div>
+</section>
+
+<!-- 薄弱词池 -->
+<section id="tab-weak" class="tab-page">
+  <div class="weak-header">
+    <h2>薄弱词池</h2>
+    <button class="quiz-btn" id="btn-start-quiz" onclick="startQuiz()">测验薄弱词</button>
+  </div>
+
+  <!-- 列表模式 -->
+  <div id="weak-list-mode">
+    <div class="weak-summary">
+      <span>共 <strong id="weak-count">0</strong> 个薄弱词</span>
+      <span id="weak-correct-badge" style="display:none">测验已清除 ✔</span>
+    </div>
+    <div id="weak-list" class="weak-list"></div>
+    <div class="empty-state" id="weak-empty">
+      <p>还没有薄弱词</p>
+      <p class="sub">在刷词中标记"不认识"或"模糊"的单词会出现在这里</p>
+    </div>
+  </div>
+
+  <!-- 测验模式 -->
+  <div id="weak-quiz-mode" style="display:none">
+    <div class="quiz-progress">
+      <span id="quiz-score">0/0</span>
+      <button class="quiz-exit-btn" onclick="exitQuiz()">返回列表</button>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 词表总览 -->
+<section id="tab-list" class="tab-page">
+  <div class="list-header">
+    <h2>词表总览</h2>
+    <input type="text" class="search-box" id="search-input" placeholder="搜索单词..." oninput="renderWordList()">
+  </div>
+  <div class="list-filters">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">全部</button>
+    <button class="filter-btn" data-filter="new" onclick="setFilter('new', this)">未学</button>
+    <button class="filter-btn" data-filter="learned" onclick="setFilter('learned', this)">已掌握</button>
+    <button class="filter-btn" data-filter="weak" onclick="setFilter('weak', this)">薄弱</button>
+  </div>
+  <div id="word-list" class="word-list"></div>
+</section>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="flashcard" onclick="switchTab('flashcard', this)">
+    <span class="nav-icon">◉</span>
+    <span class="nav-label">刷词</span>
+  </button>
+  <button class="nav-btn" data-tab="weak" onclick="switchTab('weak', this)">
+    <span class="nav-icon">◎</span>
+    <span class="nav-label">薄弱词</span>
+    <span class="nav-badge" id="nav-weak-badge" style="display:none"></span>
+  </button>
+  <button class="nav-btn" data-tab="list" onclick="switchTab('list', this)">
+    <span class="nav-icon">○</span>
+    <span class="nav-label">词表</span>
+  </button>
+</nav>
+
+<script src="src/words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
